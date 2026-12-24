@@ -1,0 +1,22 @@
+name: CustomerWidgetDemo
+options:
+  bundleIdPrefix: example.widgets
+packages:
+  Widgets:
+    path: ..
+targets:
+  CustomerWidgetDemo:
+    type: application
+    platform: iOS
+    deploymentTarget: '15.0'
+    sources: [Sources/CustomerDemo/App.swift]
+    dependencies:
+      - package: Widgets
+        product: VedikaWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: example.widgets.customer-demo
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Customer readings
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_STYLE: Automatic
