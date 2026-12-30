@@ -4,7 +4,7 @@ Nine ready-made astrology widgets for iPhone, iPad, Mac and Apple Watch: horosco
 Kaal, moon phase, numerology, tarot, birth chart and compatibility. They take your colours and font, have a light
 and a dark theme, and need no key to try.
 
-Version 0.1.1. iOS 15, macOS 12, watchOS 8 or newer. No other packages are pulled in.
+Version 0.1.2. iOS 15, macOS 12, watchOS 8 or newer. No other packages are pulled in.
 
 ## Start in five minutes
 
@@ -12,7 +12,7 @@ Version 0.1.1. iOS 15, macOS 12, watchOS 8 or newer. No other packages are pulle
 `https://github.com/vedika-io/vedika-widgets-swift.git`. Or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/vedika-io/vedika-widgets-swift.git", from: "0.1.1")
+.package(url: "https://github.com/vedika-io/vedika-widgets-swift.git", from: "0.1.2")
 ```
 
 and add `.product(name: "VedikaWidgets", package: "vedika-widgets-swift")` to your target. It is not on CocoaPods.
@@ -121,8 +121,8 @@ struct MoonView: View {
 }
 ```
 
-`CustomerWidgetRequest` throws when the type is unknown or a required input is missing. Removing attribution needs a
-paid plan; see [LICENSE](LICENSE).
+`CustomerWidgetRequest` throws when the type is unknown or a required input is missing. The kit code is MIT licensed;
+see [LICENSE](LICENSE).
 
 ## Go live: keep the key on your server
 
@@ -130,7 +130,7 @@ Anyone who installs an app can read what is inside it, so your Vedika key must s
 calls your server, and your server adds the key. The kit helps: a key that starts with `vk_live_` or `vk_ent_`
 is refused before any request is sent.
 
-An app you ship needs a Vedika plan; trying the widgets on the free sandbox does not ([LICENSE](LICENSE)).
+An app you ship needs a Vedika plan; trying the widgets on the free sandbox does not.
 
 **1. On your server**, forward the widgets' calls:
 
@@ -197,7 +197,7 @@ the app.
 On a Mac with Xcode 15 or newer:
 
 ```sh
-git clone --branch v0.1.1 https://github.com/vedika-io/vedika-widgets-swift.git
+git clone --branch v0.1.2 https://github.com/vedika-io/vedika-widgets-swift.git
 cd vedika-widgets-swift/Demo
 swift run customer-widget-demo
 ```
