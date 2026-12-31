@@ -172,7 +172,7 @@ func vedikaErrorMessage(_ error: Error, endpoint: Endpoint? = nil, provider: Ved
 }
 
 // A live key belongs on the customer's server, never in an app.
-private let liveSecretKey = try! NSRegularExpression(pattern: #"^\s*vk_(live|ent)_"#, options: .caseInsensitive)
+private let liveSecretKey = try! NSRegularExpression(pattern: #"vk_(live|ent|admin)_"#, options: .caseInsensitive)
 
 /// core: `/^(https:\/\/|\/(?!\/)|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$))/i`
 private let keySafeBaseURL = try! NSRegularExpression(

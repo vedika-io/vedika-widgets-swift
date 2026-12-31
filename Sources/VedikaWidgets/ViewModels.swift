@@ -643,7 +643,8 @@ func adaptPanchang(_ d: [String: Any]) -> ListVM {
     row("Sunset", at(sunset))
     row("Rahu Kaal", span(jsNullishOr(prop(mu, "rahu_kaal"), d["rahu_kaal"])))
     row("Gulika Kaal", span(jsNullishOr(prop(mu, "gulika_kaal"), d["gulika_kaal"])))
-    var subtitle = str(d["date"])
+    // datetime is UTC: from midnight to 05:30 in India it names the day before the one answered for.
+    var subtitle = str(d["date"]) ?? str(prop(d["dayBasis"], "date"))
     if subtitle == nil, truthy(d["datetime"]) {
         subtitle = String(decoding: Array(jsString(d["datetime"]).utf16.prefix(10)), as: UTF16.self)
     }
@@ -659,7 +660,8 @@ func adaptChoghadiya(_ d: [String: Any], now: Date = Date()) -> TimingVM {
     }
     let bands = periods.compactMap { p -> TimingBand? in
         let c: Any? = isObj(prop(p, "choghadiya")) ? prop(p, "choghadiya") : [String: Any]()
-        let a = clockOf(prop(p, "start")), b = clockOf(prop(p, "end"))
+        // startsAt and endsAt carry the place's offset. start and end are UTC, which would print the viewer's own clock.
+        let a = clockOf(jsOr(prop(p, "startsAt"), prop(p, "start"))), b = clockOf(jsOr(prop(p, "endsAt"), prop(p, "end")))
         let label = jsString(jsOr(prop(c, "name"), jsOr(prop(p, "name"), jsOr(prop(p, "period"), ""))))
         guard !label.isEmpty, let start = a, let end = b else { return nil }
         return TimingBand(label: label, range: "\(start)–\(end)",

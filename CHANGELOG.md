@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
+
+- Choghadiya times are those of the place, as on the other cards. They were shown in the viewer's own time zone.
+- The Panchang card is dated by the day its answer is for. From midnight to 05:30 in India it showed the day before,
+  beside the right weekday.
+- A `vk_admin_` value is refused in `apiKey` too, and so is a secret key written after other text, such as
+  `Bearer vk_live_...`.
 
 ## 0.1.2
 
